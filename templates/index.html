@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScamShield 360 | Stay one step ahead</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="/"><span class="brand-icon">⬡</span> SCAMSHIELD <b>360</b></a>
+    <span class="nav-tag">AI FRAUD PROTECTION</span>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse"></span> YOUR DIGITAL SAFETY COMPANION</div>
+      <h1>Stop the scam<br><span>before the money moves.</span></h1>
+      <p class="sub">Check suspicious messages for fraud signals, understand manipulation tactics, and know what to do next.</p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <div class="step">01 / MESSAGE CHECK</div>
+          <h2>Analyze a suspicious message</h2>
+        </div>
+        <span class="lock">🔒 PRIVATE BY DESIGN</span>
+      </div>
+
+      <form method="POST">
+        <label for="message">Paste an SMS, WhatsApp message, email or call transcript</label>
+        <textarea id="message" name="message" maxlength="5000" placeholder="Example: Your bank account will be blocked today. Share your OTP immediately...">{{ message }}</textarea>
+        <div class="form-foot">
+          <span>Do not include real passwords, OTPs or personal account details.</span>
+          <button type="submit">Scan for scams <span>→</span></button>
+        </div>
+      </form>
+
+      <div class="examples">
+        <span>TRY A SAMPLE:</span>
+        <button type="button" class="sample" data-message="This is the Cyber Crime Police. Your Aadhaar is linked to illegal activity. Stay on video call and transfer money immediately. Do not tell anyone.">Digital arrest</button>
+        <button type="button" class="sample" data-message="Dear customer, your bank KYC expires today. Share your OTP and PIN to prevent account closure.">Bank KYC</button>
+        <button type="button" class="sample" data-message="Congratulations! You are selected for a work-from-home job. Pay a registration fee today to confirm your position.">Fake job</button>
+      </div>
+    </section>
+
+    {% if error %}
+      <div class="notice">{{ error }}</div>
+    {% endif %}
+
+    {% if result %}
+    <section class="results">
+      <div class="result-title">
+        <div>
+          <div class="step">02 / SCAN RESULTS</div>
+          <h2>Threat assessment</h2>
+        </div>
+        <span class="source">{{ source }}</span>
+      </div>
+
+      <div class="risk-card {{ result.risk_level|lower }}">
+        <div>
+          <div class="risk-label">RISK INDICATOR</div>
+          <div class="risk-level">{{ result.risk_level }}</div>
+          <p>{{ result.summary }}</p>
+        </div>
+        <div class="score">
+          <strong>{{ result.risk_score }}</strong>
+          <span>/ 100</span>
+          <small>RISK SCORE</small>
+        </div>
+      </div>
+
+      <div class="result-grid">
+        <article class="result-box">
+          <div class="box-label">DETECTED CATEGORY</div>
+          <h3>{{ result.category }}</h3>
+        </article>
+
+        <article class="result-box">
+          <div class="box-label">RED FLAGS</div>
+          {% if result.red_flags %}
+            <ul>
+              {% for item in result.red_flags %}
+                <li>{{ item }}</li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <p>No specific red flags returned.</p>
+          {% endif %}
+        </article>
+
+        <article class="result-box">
+          <div class="box-label">PRESSURE TACTICS</div>
+          {% if result.urgency_tactics %}
+            <ul>
+              {% for item in result.urgency_tactics %}
+                <li>{{ item }}</li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <p>No clear urgency tactic identified.</p>
+          {% endif %}
+        </article>
+
+        <article class="result-box safe">
+          <div class="box-label">WHAT TO DO NOW</div>
+          {% if result.safe_actions %}
+            <ul>
+              {% for item in result.safe_actions %}
+                <li>{{ item }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </article>
+      </div>
+
+      <!-- NEW FEATURE: PSYCHOLOGICAL MANIPULATION DETECTOR -->
+
+      <section class="manipulation-section">
+        <div class="step">03 / PSYCHOLOGICAL ANALYSIS</div>
+        <h2>🧠 Manipulation Detector</h2>
+        <p class="manipulation-intro">
+          ScamShield checks whether the message uses psychological
+          pressure to influence your decisions.
+        </p>
+
+        {% if result.manipulation_tactics %}
+          <div class="manipulation-grid">
+            {% for item in result.manipulation_tactics %}
+              <article class="manipulation-card">
+                <div class="manipulation-top">
+                  <h3>{{ item.tactic }}</h3>
+                  <span class="severity {{ item.severity|lower }}">
+                    {{ item.severity }}
+                  </span>
+                </div>
+
+                <div class="evidence-label">SUSPICIOUS PHRASE</div>
+                <blockquote>{{ item.evidence }}</blockquote>
+
+                <div class="evidence-label">WHY IT IS A WARNING SIGN</div>
+                <p>{{ item.explanation }}</p>
+              </article>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="no-manipulation">
+            <h3>No clear manipulation tactic detected</h3>
+            <p>This does not guarantee that the message is safe.
+              Always verify unexpected requests independently.</p>
+          </div>
+        {% endif %}
+      </section>
+
+      <p class="disclaimer">
+        Important: This is an AI-assisted warning tool, not a guarantee
+        or official fraud determination. A low score does not mean a
+        message is safe.
+      </p>
+    </section>
+    {% endif %}
+
+    <section class="sos">
+      <div>
+        <div class="step">NEED HELP RIGHT NOW?</div>
+        <h2>Pause. Verify. Protect yourself.</h2>
+        <p>If you suspect cyber financial fraud in India, call
+          <b>1930</b> promptly or report at the National Cyber Crime Reporting Portal.</p>
+      </div>
+      <a href="https://cybercrime.gov.in/" target="_blank" rel="noopener">
+        Official cybercrime portal ↗
+      </a>
+    </section>
+
+    <footer>
+      SCAMSHIELD 360
+      <span>Built to help people spot it. Stop it. Before it costs anything.</span>
+    </footer>
+  </main>
+
+  <script>
+    document.querySelectorAll(".sample").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelector("#message").value = button.dataset.message;
+        document.querySelector("#message").focus();
+      });
+    });
+  </script>
+</body>
+</html>
